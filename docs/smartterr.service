@@ -1,0 +1,35 @@
+[Unit]
+Description=SmartTerr Aggregator Service
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=%h/smartterr/aggregator
+ExecStart=/usr/bin/python3 %h/smartterr/aggregator/app.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
+# ---
+# Installation (Linux — tested on Mint 22, Ubuntu 22.04+, Debian 12):
+#
+# 1. Copy to systemd:
+#    sudo cp ~/smartterr/docs/smartterr.service /etc/systemd/system/smartterr@YOUR_USERNAME.service
+#
+# 2. Enable and start:
+#    sudo systemctl daemon-reload
+#    sudo systemctl enable smartterr@YOUR_USERNAME
+#    sudo systemctl start  smartterr@YOUR_USERNAME
+#
+# 3. Check status:
+#    sudo systemctl status smartterr@YOUR_USERNAME
+#    journalctl -u smartterr@YOUR_USERNAME -f
+#
+# 4. Add daily CSV export to cron:
+#    crontab -e
+#    Add line: 0 0 * * * /usr/bin/python3 ~/smartterr/aggregator/export_daily.py

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db
+reptile_logs/
+node_modules/
+dashboard/dist/
+.env
